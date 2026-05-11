@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 임시 Download 파일
+*.ts
+*.mp4
+*.m4a
+concat.txt
+cookies.txt

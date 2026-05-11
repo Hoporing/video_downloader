@@ -1,0 +1,280 @@
+/* ── Loading ─────────────────────────────── */
+#vdl-loading {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.5);
+}
+
+.vdl-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #45475a;
+  border-top-color: #89b4fa;
+  border-radius: 50%;
+  animation: vdl-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes vdl-spin { to { transform: rotate(360deg); } }
+
+
+/* ── Overlay & Modal ─────────────────────── */
+#vdl-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#vdl-modal {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border-radius: 14px;
+  padding: 28px 28px 22px;
+  min-width: 320px;
+  max-width: 460px;
+  width: 90vw;
+  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+}
+
+#vdl-modal h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #cdd6f4;
+}
+
+
+/* ── Filename row ────────────────────────── */
+.vdl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.vdl-row label {
+  font-size: 12px;
+  color: #a6adc8;
+}
+
+.vdl-row input[type="text"] {
+  background: #313244;
+  border: 1px solid #45475a;
+  border-radius: 6px;
+  color: #cdd6f4;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vdl-row input[type="text"]:focus {
+  border-color: #89b4fa;
+}
+
+
+/* ── Quality list ────────────────────────── */
+.vdl-quality-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.vdl-quality-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background .15s;
+}
+
+.vdl-quality-item:hover { background: rgba(255,255,255,.06); }
+
+.vdl-quality-item input[type="radio"] {
+  accent-color: #89b4fa;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+
+/* ── Progress bar ────────────────────────── */
+#vdl-progress {
+  background: #313244;
+  border-radius: 4px;
+  height: 6px;
+  margin: 0 0 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+#vdl-progress-bar {
+  background: #89b4fa;
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  transition: width .3s ease;
+  /* 진행률 미확인 시 애니메이션 */
+  animation: vdl-indeterminate 1.4s ease infinite;
+}
+
+@keyframes vdl-indeterminate {
+  0%   { width: 0%;   margin-left: 0%; }
+  50%  { width: 60%;  margin-left: 20%; }
+  100% { width: 0%;   margin-left: 100%; }
+}
+
+#vdl-progress-label {
+  display: block;
+  font-size: 12px;
+  color: #a6adc8;
+  text-align: center;
+  margin-top: 6px;
+}
+
+
+/* ── Buttons ─────────────────────────────── */
+.vdl-btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.vdl-btn-primary,
+.vdl-btn-cancel {
+  padding: 9px 20px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: opacity .15s;
+}
+
+.vdl-btn-primary {
+  background: #89b4fa;
+  color: #1e1e2e;
+}
+
+.vdl-btn-cancel {
+  background: #45475a;
+  color: #cdd6f4;
+}
+
+.vdl-btn-primary:hover { opacity: .88; }
+.vdl-btn-cancel:hover  { opacity: .88; }
+.vdl-btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+
+
+/* ── Toast error ─────────────────────────── */
+#vdl-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  background: #f38ba8;
+  color: #1e1e2e;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  max-width: 360px;
+  animation: vdl-fadein .2s ease;
+}
+
+@keyframes vdl-fadein { from { opacity: 0; transform: translateY(8px); } }
+
+
+/* ── Download chips (모달 닫힌 후 진행률 표시, 복수 지원) ── */
+#vdl-chip-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483646;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.vdl-dl-chip {
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.5);
+  min-width: 220px;
+  max-width: 320px;
+  animation: vdl-fadein .2s ease;
+}
+
+.vdl-chip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.vdl-chip-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #a6adc8;
+  font-size: 12px;
+}
+
+.vdl-chip-pct {
+  color: #89b4fa;
+  font-weight: 600;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.vdl-chip-track {
+  background: #313244;
+  border-radius: 3px;
+  height: 4px;
+  overflow: hidden;
+}
+
+.vdl-chip-fill {
+  background: #89b4fa;
+  height: 100%;
+  width: 0%;
+  border-radius: 3px;
+  transition: width .3s ease;
+  animation: vdl-indeterminate 1.4s ease infinite;
+}
+
+
+/* ── Utility ─────────────────────────────── */
+.vdl-hidden { display: none !important; }

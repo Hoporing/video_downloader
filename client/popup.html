@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Downloader</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 16px;
+    }
+
+    h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #89b4fa;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* URL row */
+    .url-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .url-row input {
+      flex: 1;
+      background: #313244;
+      border: 1px solid #45475a;
+      border-radius: 6px;
+      color: #cdd6f4;
+      padding: 7px 10px;
+      font-size: 12px;
+      outline: none;
+    }
+
+    .url-row input:focus { border-color: #89b4fa; }
+
+    /* Buttons */
+    button {
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      transition: opacity .15s;
+    }
+    button:hover { opacity: .85; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+
+    .btn-primary  { background: #89b4fa; color: #1e1e2e; }
+    .btn-secondary { background: #45475a; color: #cdd6f4; padding: 7px 10px; }
+
+    /* Format list */
+    #section-formats { display: none; }
+
+    .format-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-height: 180px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .format-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .format-item:hover { background: rgba(255,255,255,.06); }
+    .format-item input[type="radio"] { accent-color: #89b4fa; width: 14px; height: 14px; flex-shrink: 0; }
+
+    .format-label { flex: 1; }
+    .format-fps { color: #6c7086; font-size: 11px; }
+
+    /* Filename */
+    .field { margin-bottom: 12px; }
+    .field label { display: block; color: #a6adc8; font-size: 11px; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      background: #313244;
+      border: 1px solid #45475a;
+      border-radius: 6px;
+      color: #cdd6f4;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus { border-color: #89b4fa; }
+
+    /* Progress */
+    #section-progress { display: none; margin-bottom: 12px; }
+
+    .progress-track {
+      background: #313244;
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-fill {
+      background: #89b4fa;
+      height: 100%;
+      width: 0%;
+      border-radius: 4px;
+      transition: width .3s ease;
+    }
+
+    .progress-fill.indeterminate {
+      animation: indeterminate 1.4s ease infinite;
+    }
+
+    @keyframes indeterminate {
+      0%   { width: 0%;  margin-left: 0%; }
+      50%  { width: 60%; margin-left: 20%; }
+      100% { width: 0%;  margin-left: 100%; }
+    }
+
+    .progress-label { color: #a6adc8; font-size: 11px; text-align: center; }
+
+    /* Status messages */
+    #msg {
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    #msg.info  { background: #313244; color: #a6adc8; }
+    #msg.error { background: #45182a; color: #f38ba8; }
+    #msg.ok    { background: #1a3a2a; color: #a6e3a1; }
+
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Spinner for analyze */
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid #45475a;
+      border-top-color: #89b4fa;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <h2>🎬 Video Downloader</h2>
+
+  <!-- URL 입력 + 분석 버튼 -->
+  <div class="url-row">
+    <input type="text" id="url-input" placeholder="영상 페이지 URL">
+    <button class="btn-secondary" id="btn-analyze">분석</button>
+  </div>
+
+  <!-- 상태 메시지 -->
+  <div id="msg"></div>
+
+  <!-- 해상도 선택 섹션 -->
+  <div id="section-formats">
+    <div class="format-list" id="format-list"></div>
+
+    <div class="field">
+      <label>파일명</label>
+      <input type="text" id="filename-input" placeholder="파일명">
+    </div>
+
+    <!-- 다운로드 진행률 -->
+    <div id="section-progress">
+      <div class="progress-track">
+        <div class="progress-fill indeterminate" id="progress-fill"></div>
+      </div>
+      <div class="progress-label" id="progress-label">처리 중...</div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-secondary" id="btn-reset">← 뒤로</button>
+      <button class="btn-primary" id="btn-download">다운로드</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
