@@ -1,13 +1,13 @@
-![Banner](assets/Hoporing_Banner.png)
+![Banner](assets/Yunsu_Hwang_Banner.png)
 
 # video_downloader
 
-HLS / DASH / yt-dlp를 지원하는 Chrome Extension + Python 로컬 서버 구조의 Video Downloader.  
-Browser에서 재생 중인 영상을 원하는 화질로 MP4로 저장할 수 있습니다.
+HLS / DASH / yt-dlp를 지원하는 Chrome Extension + Python Local Server 구조의 Video Downloader.  
+Browser에서 재생 중인 영상을 원하는 해상도로 MP4로 저장할 수 있습니다.
 
 ---
 
-## 실행 화면
+## Demo
 
 ![Demo 1](assets/demo_1.gif)
 
@@ -15,18 +15,18 @@ Browser에서 재생 중인 영상을 원하는 화질로 MP4로 저장할 수 �
 
 ---
 
-## 주요 기능
+## Features
 
-- **자동 URL 분석** — 현재 탭의 URL과 Cookie를 자동으로 감지하여 HLS/DASH Manifest 또는 yt-dlp로 분석
-- **화질 선택** — 분석된 Format 목록에서 해상도/화질을 선택한 뒤 MP4로 다운로드
-- **HLS (m3u8) 지원** — Segment 병렬 다운로드 (asyncio + Semaphore) + AES-128 복호화
-- **DASH (mpd) 지원** — SegmentTemplate / SegmentList 파싱, Video+Audio 분리 후 Mux
-- **yt-dlp 통합** — YouTube 등 주요 플랫폼 지원, 실시간 Progress Bar 표시
-- **Cookie / Referer 전달** — 브라우저 로그인 세션을 그대로 활용하여 인증이 필요한 영상도 다운로드
+- **자동 URL 분석** — 현재 Tab의 URL과 Cookie를 자동으로 감지하여 HLS/DASH Manifest 또는 yt-dlp로 분석
+- **해상도 선택** — 분석된 Format 목록에서 해상도를 선택한 뒤 MP4로 Download
+- **HLS (m3u8) 지원** — Segment 병렬 Download (asyncio + Semaphore) + AES-128 복호화
+- **DASH (mpd) 지원** — SegmentTemplate / SegmentList Parsing, Video+Audio 분리 후 Mux
+- **yt-dlp 통합** — YouTube 등 주요 Platform 지원, 실시간 Progress Bar 표시
+- **Cookie / Referer 전달** — Browser Login Session을 그대로 활용하여 인증이 필요한 영상도 Download
 
 ---
 
-## 구조
+## Hierarchy
 
 ```
 video_downloader/
@@ -43,7 +43,7 @@ video_downloader/
 
 ---
 
-## 기술 스택
+## Tech Stack
 
 | 분류 | 내용 |
 |------|------|
@@ -54,7 +54,7 @@ video_downloader/
 
 ---
 
-## 설치 및 실행
+## Getting Started
 
 **Server:**
 ```bash
@@ -65,19 +65,19 @@ python app.py
 
 **Chrome Extension:**
 1. Chrome → `chrome://extensions/` → 개발자 모드 ON
-2. "압축해제된 확장 프로그램을 로드합니다" → `client/` 폴더 선택
+2. "압축해제된 확장 프로그램을 로드합니다" → `client/` Folder 선택
 
 ---
 
 ## License
 
-본 프로젝트 소스코드는 [MIT License](LICENSE)를 따릅니다.
+본 Project Source Code는 [MIT License](LICENSE)를 따릅니다.
 
-사용된 오픈소스 라이브러리:
+사용된 Open Source Library:
 
-| Library | License |
-|---------|---------|
-| yt-dlp | Unlicense |
-| aiohttp | Apache 2.0 |
+| Library      | License              |
+| ------------ | -------------------- |
+| yt-dlp       | Unlicense            |
+| aiohttp      | Apache 2.0           |
 | PyCryptodome | Public Domain / LGPL |
-| Flask | BSD-3 |
+| Flask        | BSD-3                |
